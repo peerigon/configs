@@ -157,7 +157,7 @@
     "pin-github-action": "^3.5.2",
     "react": "^19.3.1",
     "rimraf": "^6.1.4",
-    "semantic-release": "^25.0.9",
+    "semantic-release": "^26.0.1",
     "typescript": "^6.0.3"
   },
   "peerDependencies": {
@@ -165,7 +165,7 @@
     "oxfmt": "^0.79.0",
     "oxlint": "^1.75.0",
     "oxlint-tsgolint": "^7.0.2007",
-    "semantic-release": "^25.0.1",
+    "semantic-release": "^25.0.1 || ^26.0.1",
     "typescript": ">=6.0.0"
   },
   "peerDependenciesMeta": {
@@ -191,7 +191,7 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "24.18.0",
+      "version": "26.13.1",
       "onFail": "error"
     }
   },
