@@ -14,7 +14,7 @@
 npm install @peerigon/configs  --save-dev
 ```
 
-This package requires Node.js 22 or newer.
+This package requires Node.js 22.13 or newer.
 
 Also checkout the instructions for each respective config:
 

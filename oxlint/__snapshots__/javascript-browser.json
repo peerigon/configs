@@ -6,26 +6,38 @@
     "constructor-super": "warn",
     "eqeqeq": [
       "warn",
-      [
-        "always",
-        {
-          "null": "ignore"
-        }
-      ]
+      "always",
+      {
+        "null": "ignore"
+      }
     ],
+    "eslint-js/camelcase": [
+      "warn",
+      {
+        "allow": ["^UNSAFE_"],
+        "ignoreDestructuring": false,
+        "properties": "always"
+      }
+    ],
+    "eslint-js/consistent-return": "warn",
+    "eslint-js/dot-notation": "warn",
+    "eslint-js/no-octal-escape": "warn",
+    "eslint-js/no-restricted-syntax": ["warn", "WithStatement"],
+    "eslint-js/no-undef-init": "warn",
+    "eslint-js/one-var": ["warn", "never"],
+    "eslint-js/require-atomic-updates": "warn",
+    "eslint-js/strict": "warn",
     "for-direction": "warn",
-    "func-style": ["warn", ["declaration"]],
+    "func-style": ["warn", "declaration"],
     "getter-return": "warn",
-    "grouped-accessor-pairs": ["warn", ["setBeforeGet"]],
-    "max-depth": ["warn", [5]],
-    "max-nested-callbacks": ["warn", [5]],
+    "grouped-accessor-pairs": ["warn", "setBeforeGet"],
+    "max-depth": ["warn", 5],
+    "max-nested-callbacks": ["warn", 5],
     "max-params": [
       "warn",
-      [
-        {
-          "max": 4
-        }
-      ]
+      {
+        "max": 4
+      }
     ],
     "no-alert": "warn",
     "no-array-constructor": "warn",
@@ -62,13 +74,11 @@
     "no-global-assign": "warn",
     "no-implicit-coercion": [
       "warn",
-      [
-        {
-          "boolean": true,
-          "number": false,
-          "string": false
-        }
-      ]
+      {
+        "boolean": true,
+        "number": false,
+        "string": false
+      }
     ],
     "no-implicit-globals": "warn",
     "no-implied-eval": "warn",
@@ -93,13 +103,11 @@
     "no-proto": "warn",
     "no-restricted-exports": [
       "warn",
-      [
-        {
-          "restrictedNamedExports": ["then"]
-        }
-      ]
+      {
+        "restrictedNamedExports": ["then"]
+      }
     ],
-    "no-restricted-globals": ["warn", ["event"]],
+    "no-restricted-globals": ["warn", "event"],
     "no-script-url": "warn",
     "no-self-assign": "warn",
     "no-self-compare": "warn",
@@ -123,28 +131,24 @@
     "no-unsafe-optional-chaining": "warn",
     "no-unused-expressions": [
       "warn",
-      [
-        {
-          "allowShortCircuit": true,
-          "allowTernary": true
-        }
-      ]
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
     ],
     "no-unused-labels": "warn",
     "no-unused-private-class-members": "warn",
     "no-unused-vars": [
       "deny",
-      [
-        {
-          "vars": "all",
-          "varsIgnorePattern": "^_",
-          "args": "after-used",
-          "argsIgnorePattern": "^_",
-          "caughtErrors": "all",
-          "reportUsedIgnorePattern": false,
-          "ignoreRestSiblings": true
-        }
-      ]
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "reportUsedIgnorePattern": false,
+        "ignoreRestSiblings": true
+      }
     ],
     "no-useless-assignment": "warn",
     "no-useless-backreference": "warn",
@@ -158,7 +162,7 @@
     "no-useless-return": "warn",
     "no-var": "warn",
     "no-with": "warn",
-    "object-shorthand": ["warn", ["always"]],
+    "object-shorthand": ["warn", "always"],
     "oxc/approx-constant": "warn",
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
@@ -213,6 +217,7 @@
     "unicorn/no-single-promise-in-promise-methods": "allow",
     "unicorn/no-thenable": "warn",
     "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-error-capture-stack-trace": "warn",
     "unicorn/no-useless-fallback-in-spread": "warn",
     "unicorn/no-useless-length-check": "warn",
     "unicorn/no-useless-spread": "warn",
@@ -229,7 +234,7 @@
     "unicorn/require-post-message-target-origin": "warn",
     "use-isnan": "warn",
     "valid-typeof": "warn",
-    "yoda": ["warn", ["never"]]
+    "yoda": ["warn", "never"]
   },
   "main.test.js": {
     "accessor-pairs": "warn",
@@ -238,27 +243,31 @@
     "constructor-super": "warn",
     "eqeqeq": [
       "warn",
-      [
-        "always",
-        {
-          "null": "ignore"
-        }
-      ]
+      "always",
+      {
+        "null": "ignore"
+      }
     ],
     "eslint-js/camelcase": "allow",
+    "eslint-js/consistent-return": "warn",
+    "eslint-js/dot-notation": "warn",
+    "eslint-js/no-octal-escape": "warn",
+    "eslint-js/no-restricted-syntax": ["warn", "WithStatement"],
+    "eslint-js/no-undef-init": "warn",
+    "eslint-js/one-var": ["warn", "never"],
+    "eslint-js/require-atomic-updates": "warn",
+    "eslint-js/strict": "warn",
     "for-direction": "warn",
-    "func-style": ["warn", ["declaration"]],
+    "func-style": ["warn", "declaration"],
     "getter-return": "warn",
-    "grouped-accessor-pairs": ["warn", ["setBeforeGet"]],
+    "grouped-accessor-pairs": ["warn", "setBeforeGet"],
     "max-depth": "allow",
     "max-nested-callbacks": "allow",
     "max-params": [
       "warn",
-      [
-        {
-          "max": 4
-        }
-      ]
+      {
+        "max": 4
+      }
     ],
     "no-alert": "warn",
     "no-array-constructor": "warn",
@@ -295,13 +304,11 @@
     "no-global-assign": "warn",
     "no-implicit-coercion": [
       "warn",
-      [
-        {
-          "boolean": true,
-          "number": false,
-          "string": false
-        }
-      ]
+      {
+        "boolean": true,
+        "number": false,
+        "string": false
+      }
     ],
     "no-implicit-globals": "warn",
     "no-implied-eval": "warn",
@@ -327,13 +334,11 @@
     "no-proto": "warn",
     "no-restricted-exports": [
       "warn",
-      [
-        {
-          "restrictedNamedExports": ["then"]
-        }
-      ]
+      {
+        "restrictedNamedExports": ["then"]
+      }
     ],
-    "no-restricted-globals": ["warn", ["event"]],
+    "no-restricted-globals": ["warn", "event"],
     "no-script-url": "warn",
     "no-self-assign": "warn",
     "no-self-compare": "warn",
@@ -360,17 +365,15 @@
     "no-unused-private-class-members": "warn",
     "no-unused-vars": [
       "deny",
-      [
-        {
-          "vars": "all",
-          "varsIgnorePattern": "^_",
-          "args": "after-used",
-          "argsIgnorePattern": "^_",
-          "caughtErrors": "all",
-          "reportUsedIgnorePattern": false,
-          "ignoreRestSiblings": true
-        }
-      ]
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "reportUsedIgnorePattern": false,
+        "ignoreRestSiblings": true
+      }
     ],
     "no-useless-assignment": "warn",
     "no-useless-backreference": "warn",
@@ -384,7 +387,7 @@
     "no-useless-return": "warn",
     "no-var": "warn",
     "no-with": "warn",
-    "object-shorthand": ["warn", ["always"]],
+    "object-shorthand": ["warn", "always"],
     "oxc/approx-constant": "warn",
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
@@ -439,6 +442,7 @@
     "unicorn/no-single-promise-in-promise-methods": "allow",
     "unicorn/no-thenable": "warn",
     "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-error-capture-stack-trace": "warn",
     "unicorn/no-useless-fallback-in-spread": "warn",
     "unicorn/no-useless-length-check": "warn",
     "unicorn/no-useless-spread": "warn",
@@ -457,6 +461,6 @@
     "unicorn/require-post-message-target-origin": "warn",
     "use-isnan": "warn",
     "valid-typeof": "warn",
-    "yoda": ["warn", ["never"]]
+    "yoda": ["warn", "never"]
   }
 }
