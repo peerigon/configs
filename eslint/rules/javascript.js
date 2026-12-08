@@ -39,6 +39,12 @@ export const javascript = [
       "unicorn/single-line-block-comment-style": "off", // Would force every single-line JSDoc annotation (e.g. `/** @type {...} */`) into multiline form, contradicting standard JSDoc convention.
       "unicorn/prefer-import-meta-properties": "error",
       "unicorn/prefer-then-catch": "off", // Its fix (`.then().catch()`) is reported by unicorn/prefer-await anyway. Rewriting to `await` with try/catch fixes both.
+      // These rules suggest APIs that the `es2025` lib of our TypeScript base config doesn't declare
+      // (and that older runtimes lack), so following them produces type errors:
+      // - Array.fromAsync() is ES2026 (only in TypeScript's `esnext.array` lib)
+      // - Iterator.zip() isn't declared in any TypeScript lib yet
+      "unicorn/prefer-array-from-async": "off",
+      "unicorn/prefer-iterator-zip": "off",
       // Code is mostly written by coding agents now. These rules have no reliable autofix, fire
       // often and add little long-term consistency, so every report costs an edit loop for no gain.
       "unicorn/no-await-expression-member": "off", // Its fix only covers `const x = (await y).z`; `expect((await y).z)` and other inline uses need a manual rewrite that only adds a temporary variable.
