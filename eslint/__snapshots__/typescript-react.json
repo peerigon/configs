@@ -13,20 +13,9 @@
     "@eslint-react/dom-no-render-return-value": [2],
     "@eslint-react/dom-no-script-url": [1],
     "@eslint-react/dom-no-string-style-prop": [1],
-    "@eslint-react/dom-no-unknown-property": [
-      1,
-      {
-        "ignore": [],
-        "requireDataLowercase": false
-      }
-    ],
+    "@eslint-react/dom-no-unknown-property": [1, {}],
     "@eslint-react/dom-no-unsafe-iframe-sandbox": [1],
-    "@eslint-react/dom-no-unsafe-target-blank": [
-      1,
-      {
-        "allowReferrer": false
-      }
-    ],
+    "@eslint-react/dom-no-unsafe-target-blank": [1, {}],
     "@eslint-react/dom-no-use-form-state": [2],
     "@eslint-react/dom-no-void-elements-with-children": [2],
     "@eslint-react/error-boundaries": [2],
@@ -84,14 +73,7 @@
     "@eslint-react/static-components": [2],
     "@eslint-react/unsupported-syntax": [2],
     "@eslint-react/use-memo": [2],
-    "@eslint-react/use-state": [
-      1,
-      {
-        "enforceAssignment": true,
-        "enforceLazyInitialization": true,
-        "enforceSetterName": true
-      }
-    ],
+    "@eslint-react/use-state": [1, {}],
     "@eslint-react/web-api-no-leaked-event-listener": [1],
     "@eslint-react/web-api-no-leaked-fetch": [1],
     "@eslint-react/web-api-no-leaked-intersection-observer": [1],
@@ -133,7 +115,7 @@
         "enforceForClassMembers": true
       }
     ],
-    "@stylistic/dot-location": [0, "object"],
+    "@stylistic/dot-location": [0, "property"],
     "@stylistic/eol-last": [0, "always"],
     "@stylistic/func-call-spacing": [0],
     "@stylistic/function-call-argument-newline": [0, "always"],
@@ -152,8 +134,34 @@
       4,
       {
         "SwitchCase": 1,
+        "VariableDeclarator": 1,
+        "outerIIFEBody": 1,
+        "assignmentOperator": 1,
+        "FunctionDeclaration": {
+          "parameters": 1,
+          "body": 1,
+          "returnType": 1
+        },
+        "FunctionExpression": {
+          "parameters": 1,
+          "body": 1,
+          "returnType": 1
+        },
+        "StaticBlock": {
+          "body": 1
+        },
+        "CallExpression": {
+          "arguments": 1
+        },
+        "MemberExpression": 1,
+        "ArrayExpression": 1,
+        "ObjectExpression": 1,
+        "ImportDeclaration": 1,
         "flatTernaryExpressions": false,
-        "ignoredNodes": []
+        "offsetTernaryExpressions": false,
+        "ignoredNodes": [],
+        "ignoreComments": false,
+        "tabLength": 4
       }
     ],
     "@stylistic/indent-binary-ops": [0, 2],
@@ -236,7 +244,7 @@
     ],
     "@stylistic/jsx-equals-spacing": [0, "never"],
     "@stylistic/jsx-first-prop-new-line": [0, "multiline-multiprop"],
-    "@stylistic/jsx-indent": [0, 4],
+    "@stylistic/jsx-indent": [0],
     "@stylistic/jsx-indent-props": [0, 4],
     "@stylistic/jsx-max-props-per-line": [
       0,
@@ -380,14 +388,10 @@
         "allowSamePrecedence": true
       }
     ],
-    "@stylistic/no-mixed-spaces-and-tabs": [0, false],
+    "@stylistic/no-mixed-spaces-and-tabs": [0],
     "@stylistic/no-multi-spaces": [
       0,
       {
-        "exceptions": {
-          "Property": true,
-          "ImportAttribute": true
-        },
         "ignoreEOLComments": false,
         "includeTabs": true
       }
@@ -422,7 +426,7 @@
       }
     ],
     "@stylistic/one-var-declaration-per-line": [0, "initializations"],
-    "@stylistic/operator-linebreak": [0],
+    "@stylistic/operator-linebreak": [0, null],
     "@stylistic/padded-blocks": [
       0,
       "always",
@@ -457,6 +461,7 @@
       0,
       {
         "int32Hint": false,
+        "ignoreOperators": [],
         "ignoreTypes": false
       }
     ],
@@ -497,7 +502,13 @@
     "@stylistic/ts/space-infix-ops": [0],
     "@stylistic/ts/type-annotation-spacing": [0],
     "@stylistic/type-annotation-spacing": [0, {}],
-    "@stylistic/type-generic-spacing": [0],
+    "@stylistic/type-generic-spacing": [
+      0,
+      {
+        "before": false,
+        "after": false
+      }
+    ],
     "@stylistic/type-named-tuple-spacing": [0],
     "@stylistic/wrap-iife": [
       0,
@@ -802,6 +813,7 @@
     "@typescript-eslint/no-unsafe-argument": [0],
     "@typescript-eslint/no-unsafe-assignment": [0],
     "@typescript-eslint/no-unsafe-call": [0],
+    "@typescript-eslint/no-unsafe-class-instance-assignment": [2],
     "@typescript-eslint/no-unsafe-declaration-merging": [2],
     "@typescript-eslint/no-unsafe-enum-assignment": [2],
     "@typescript-eslint/no-unsafe-enum-comparison": [2],
@@ -977,8 +989,8 @@
     "for-direction": [2],
     "func-call-spacing": [0],
     "func-style": [
-      1,
-      "expression",
+      0,
+      "declaration",
       {
         "allowArrowFunctions": false,
         "allowTypeAnnotation": false,
@@ -1230,7 +1242,7 @@
         "skipComments": true
       }
     ],
-    "max-nested-callbacks": [1, 3],
+    "max-nested-callbacks": [1, 5],
     "max-params": [
       1,
       {
@@ -1239,16 +1251,6 @@
     ],
     "max-statements-per-line": [0],
     "multiline-ternary": [0],
-    "new-cap": [
-      1,
-      {
-        "capIsNew": true,
-        "capIsNewExceptions": [],
-        "newIsCap": true,
-        "newIsCapExceptions": [],
-        "properties": true
-      }
-    ],
     "new-parens": [0],
     "newline-per-chained-call": [0],
     "no-alert": [1],
@@ -1358,6 +1360,16 @@
         "exceptions": []
       }
     ],
+    "no-implicit-coercion": [
+      1,
+      {
+        "allow": [],
+        "boolean": true,
+        "disallowTemplateShorthand": false,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": [
       1,
       {
@@ -1399,7 +1411,7 @@
     "no-multi-spaces": [0],
     "no-multi-str": [1],
     "no-multiple-empty-lines": [0],
-    "no-negated-condition": [1],
+    "no-negated-condition": [0],
     "no-nested-ternary": [0],
     "no-new": [1],
     "no-new-func": [1],
@@ -1543,7 +1555,6 @@
         "enforceForClassMembers": true
       }
     ],
-    "no-useless-concat": [1],
     "no-useless-constructor": [0],
     "no-useless-escape": [
       1,
@@ -1907,8 +1918,8 @@
     "unicorn/no-array-splice": [2],
     "unicorn/no-asterisk-prefix-in-documentation-comments": [0],
     "unicorn/no-async-iterator-callback": [2],
-    "unicorn/no-async-promise-finally": [2],
-    "unicorn/no-await-expression-member": [2],
+    "unicorn/no-async-promise-finally": [0],
+    "unicorn/no-await-expression-member": [0],
     "unicorn/no-await-in-promise-methods": [2],
     "unicorn/no-barrel-files": [0],
     "unicorn/no-blob-to-file": [2],
@@ -1950,6 +1961,7 @@
     "unicorn/no-immediate-mutation": [
       2,
       {
+        "checkCollections": true,
         "checkConditionals": false
       }
     ],
@@ -2326,6 +2338,12 @@
     "unicorn/prefer-object-iterable-methods": [2],
     "unicorn/prefer-observer-apis": [2],
     "unicorn/prefer-optional-catch-binding": [2],
+    "unicorn/prefer-options-parameter": [
+      2,
+      {
+        "checkWithoutOptionsObject": false
+      }
+    ],
     "unicorn/prefer-path2d": [2],
     "unicorn/prefer-private-class-fields": [2],
     "unicorn/prefer-promise-static-methods": [2],
@@ -2347,6 +2365,7 @@
     ],
     "unicorn/prefer-reflect-apply": [2],
     "unicorn/prefer-regexp-escape": [0],
+    "unicorn/prefer-regexp-exec": [2],
     "unicorn/prefer-regexp-test": [2],
     "unicorn/prefer-response-static-json": [2],
     "unicorn/prefer-scoped-selector": [2],
@@ -2360,7 +2379,7 @@
     "unicorn/prefer-set-size": [2],
     "unicorn/prefer-short-arrow-method": [0, "always"],
     "unicorn/prefer-short-escape-sequences": [2],
-    "unicorn/prefer-simple-condition-first": [1],
+    "unicorn/prefer-simple-condition-first": [0],
     "unicorn/prefer-simple-sort-comparator": [2],
     "unicorn/prefer-simplified-conditions": [
       2,
@@ -2377,7 +2396,12 @@
     ],
     "unicorn/prefer-single-object-destructuring": [2],
     "unicorn/prefer-single-replace": [2],
-    "unicorn/prefer-smaller-scope": [2],
+    "unicorn/prefer-smaller-scope": [
+      2,
+      {
+        "checkTypeAliases": true
+      }
+    ],
     "unicorn/prefer-split-limit": [2],
     "unicorn/prefer-spread": [2],
     "unicorn/prefer-string-match-all": [2],
@@ -2420,7 +2444,8 @@
       "always",
       {
         "checkVaryingBase": false,
-        "checkComputedMemberAccess": false
+        "checkComputedMemberAccess": false,
+        "checkNestedTernaries": false
       }
     ],
     "unicorn/prefer-then-catch": [0],
@@ -2428,8 +2453,18 @@
     "unicorn/prefer-top-level-await": [2],
     "unicorn/prefer-type-error": [2],
     "unicorn/prefer-type-literal-last": [2],
-    "unicorn/prefer-uint8array-base64": [0],
-    "unicorn/prefer-uint8array-hex": [0],
+    "unicorn/prefer-uint8array-base64": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
+    "unicorn/prefer-uint8array-hex": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
     "unicorn/prefer-unary-minus": [2],
     "unicorn/prefer-unicode-code-point-escapes": [2],
     "unicorn/prefer-url-can-parse": [2],
@@ -2457,6 +2492,7 @@
     "unicorn/require-passive-events": [2],
     "unicorn/require-post-message-target-origin": [0],
     "unicorn/require-proxy-trap-boolean-return": [2],
+    "unicorn/require-spread-parentheses": [2],
     "unicorn/require-text-decoder-streaming": [2],
     "unicorn/single-line-block-comment-style": [
       0,
@@ -3037,6 +3073,7 @@
     "@typescript-eslint/no-unsafe-argument": [0],
     "@typescript-eslint/no-unsafe-assignment": [0],
     "@typescript-eslint/no-unsafe-call": [0],
+    "@typescript-eslint/no-unsafe-class-instance-assignment": [2],
     "@typescript-eslint/no-unsafe-declaration-merging": [2],
     "@typescript-eslint/no-unsafe-enum-assignment": [2],
     "@typescript-eslint/no-unsafe-enum-comparison": [2],
@@ -3212,8 +3249,8 @@
     "for-direction": [2],
     "func-call-spacing": [0],
     "func-style": [
-      1,
-      "expression",
+      0,
+      "declaration",
       {
         "allowArrowFunctions": false,
         "allowTypeAnnotation": false,
@@ -3256,7 +3293,7 @@
         "skipComments": true
       }
     ],
-    "max-nested-callbacks": [1, 3],
+    "max-nested-callbacks": [1, 5],
     "max-params": [
       1,
       {
@@ -3265,16 +3302,6 @@
     ],
     "max-statements-per-line": [0],
     "multiline-ternary": [0],
-    "new-cap": [
-      1,
-      {
-        "capIsNew": true,
-        "capIsNewExceptions": [],
-        "newIsCap": true,
-        "newIsCapExceptions": [],
-        "properties": true
-      }
-    ],
     "new-parens": [0],
     "newline-per-chained-call": [0],
     "no-alert": [1],
@@ -3384,6 +3411,16 @@
         "exceptions": []
       }
     ],
+    "no-implicit-coercion": [
+      1,
+      {
+        "allow": [],
+        "boolean": true,
+        "disallowTemplateShorthand": false,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": [
       1,
       {
@@ -3425,7 +3462,7 @@
     "no-multi-spaces": [0],
     "no-multi-str": [1],
     "no-multiple-empty-lines": [0],
-    "no-negated-condition": [1],
+    "no-negated-condition": [0],
     "no-nested-ternary": [0],
     "no-new": [1],
     "no-new-func": [1],
@@ -3569,7 +3606,6 @@
         "enforceForClassMembers": true
       }
     ],
-    "no-useless-concat": [1],
     "no-useless-constructor": [0],
     "no-useless-escape": [
       1,
@@ -3917,8 +3953,8 @@
     "unicorn/no-array-splice": [2],
     "unicorn/no-asterisk-prefix-in-documentation-comments": [0],
     "unicorn/no-async-iterator-callback": [2],
-    "unicorn/no-async-promise-finally": [2],
-    "unicorn/no-await-expression-member": [2],
+    "unicorn/no-async-promise-finally": [0],
+    "unicorn/no-await-expression-member": [0],
     "unicorn/no-await-in-promise-methods": [2],
     "unicorn/no-barrel-files": [0],
     "unicorn/no-blob-to-file": [2],
@@ -3960,6 +3996,7 @@
     "unicorn/no-immediate-mutation": [
       2,
       {
+        "checkCollections": true,
         "checkConditionals": false
       }
     ],
@@ -4336,6 +4373,12 @@
     "unicorn/prefer-object-iterable-methods": [2],
     "unicorn/prefer-observer-apis": [2],
     "unicorn/prefer-optional-catch-binding": [2],
+    "unicorn/prefer-options-parameter": [
+      2,
+      {
+        "checkWithoutOptionsObject": false
+      }
+    ],
     "unicorn/prefer-path2d": [2],
     "unicorn/prefer-private-class-fields": [2],
     "unicorn/prefer-promise-static-methods": [2],
@@ -4357,6 +4400,7 @@
     ],
     "unicorn/prefer-reflect-apply": [2],
     "unicorn/prefer-regexp-escape": [0],
+    "unicorn/prefer-regexp-exec": [2],
     "unicorn/prefer-regexp-test": [2],
     "unicorn/prefer-response-static-json": [2],
     "unicorn/prefer-scoped-selector": [2],
@@ -4370,7 +4414,7 @@
     "unicorn/prefer-set-size": [2],
     "unicorn/prefer-short-arrow-method": [0, "always"],
     "unicorn/prefer-short-escape-sequences": [2],
-    "unicorn/prefer-simple-condition-first": [1],
+    "unicorn/prefer-simple-condition-first": [0],
     "unicorn/prefer-simple-sort-comparator": [2],
     "unicorn/prefer-simplified-conditions": [
       2,
@@ -4387,7 +4431,12 @@
     ],
     "unicorn/prefer-single-object-destructuring": [2],
     "unicorn/prefer-single-replace": [2],
-    "unicorn/prefer-smaller-scope": [2],
+    "unicorn/prefer-smaller-scope": [
+      2,
+      {
+        "checkTypeAliases": true
+      }
+    ],
     "unicorn/prefer-split-limit": [2],
     "unicorn/prefer-spread": [2],
     "unicorn/prefer-string-match-all": [2],
@@ -4430,7 +4479,8 @@
       "always",
       {
         "checkVaryingBase": false,
-        "checkComputedMemberAccess": false
+        "checkComputedMemberAccess": false,
+        "checkNestedTernaries": false
       }
     ],
     "unicorn/prefer-then-catch": [0],
@@ -4438,8 +4488,18 @@
     "unicorn/prefer-top-level-await": [2],
     "unicorn/prefer-type-error": [2],
     "unicorn/prefer-type-literal-last": [2],
-    "unicorn/prefer-uint8array-base64": [0],
-    "unicorn/prefer-uint8array-hex": [0],
+    "unicorn/prefer-uint8array-base64": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
+    "unicorn/prefer-uint8array-hex": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
     "unicorn/prefer-unary-minus": [2],
     "unicorn/prefer-unicode-code-point-escapes": [2],
     "unicorn/prefer-url-can-parse": [2],
@@ -4467,6 +4527,7 @@
     "unicorn/require-passive-events": [2],
     "unicorn/require-post-message-target-origin": [0],
     "unicorn/require-proxy-trap-boolean-return": [2],
+    "unicorn/require-spread-parentheses": [2],
     "unicorn/require-text-decoder-streaming": [2],
     "unicorn/single-line-block-comment-style": [
       0,
@@ -4584,20 +4645,9 @@
     "@eslint-react/dom-no-render-return-value": [2],
     "@eslint-react/dom-no-script-url": [1],
     "@eslint-react/dom-no-string-style-prop": [1],
-    "@eslint-react/dom-no-unknown-property": [
-      1,
-      {
-        "ignore": [],
-        "requireDataLowercase": false
-      }
-    ],
+    "@eslint-react/dom-no-unknown-property": [1, {}],
     "@eslint-react/dom-no-unsafe-iframe-sandbox": [1],
-    "@eslint-react/dom-no-unsafe-target-blank": [
-      1,
-      {
-        "allowReferrer": false
-      }
-    ],
+    "@eslint-react/dom-no-unsafe-target-blank": [1, {}],
     "@eslint-react/dom-no-use-form-state": [2],
     "@eslint-react/dom-no-void-elements-with-children": [2],
     "@eslint-react/error-boundaries": [2],
@@ -4655,14 +4705,7 @@
     "@eslint-react/static-components": [2],
     "@eslint-react/unsupported-syntax": [2],
     "@eslint-react/use-memo": [2],
-    "@eslint-react/use-state": [
-      1,
-      {
-        "enforceAssignment": true,
-        "enforceLazyInitialization": true,
-        "enforceSetterName": true
-      }
-    ],
+    "@eslint-react/use-state": [1, {}],
     "@eslint-react/web-api-no-leaked-event-listener": [1],
     "@eslint-react/web-api-no-leaked-fetch": [1],
     "@eslint-react/web-api-no-leaked-intersection-observer": [1],
@@ -4704,7 +4747,7 @@
         "enforceForClassMembers": true
       }
     ],
-    "@stylistic/dot-location": [0, "object"],
+    "@stylistic/dot-location": [0, "property"],
     "@stylistic/eol-last": [0, "always"],
     "@stylistic/func-call-spacing": [0],
     "@stylistic/function-call-argument-newline": [0, "always"],
@@ -4723,8 +4766,34 @@
       4,
       {
         "SwitchCase": 1,
+        "VariableDeclarator": 1,
+        "outerIIFEBody": 1,
+        "assignmentOperator": 1,
+        "FunctionDeclaration": {
+          "parameters": 1,
+          "body": 1,
+          "returnType": 1
+        },
+        "FunctionExpression": {
+          "parameters": 1,
+          "body": 1,
+          "returnType": 1
+        },
+        "StaticBlock": {
+          "body": 1
+        },
+        "CallExpression": {
+          "arguments": 1
+        },
+        "MemberExpression": 1,
+        "ArrayExpression": 1,
+        "ObjectExpression": 1,
+        "ImportDeclaration": 1,
         "flatTernaryExpressions": false,
-        "ignoredNodes": []
+        "offsetTernaryExpressions": false,
+        "ignoredNodes": [],
+        "ignoreComments": false,
+        "tabLength": 4
       }
     ],
     "@stylistic/indent-binary-ops": [0, 2],
@@ -4807,7 +4876,7 @@
     ],
     "@stylistic/jsx-equals-spacing": [0, "never"],
     "@stylistic/jsx-first-prop-new-line": [0, "multiline-multiprop"],
-    "@stylistic/jsx-indent": [0, 4],
+    "@stylistic/jsx-indent": [0],
     "@stylistic/jsx-indent-props": [0, 4],
     "@stylistic/jsx-max-props-per-line": [
       0,
@@ -4951,14 +5020,10 @@
         "allowSamePrecedence": true
       }
     ],
-    "@stylistic/no-mixed-spaces-and-tabs": [0, false],
+    "@stylistic/no-mixed-spaces-and-tabs": [0],
     "@stylistic/no-multi-spaces": [
       0,
       {
-        "exceptions": {
-          "Property": true,
-          "ImportAttribute": true
-        },
         "ignoreEOLComments": false,
         "includeTabs": true
       }
@@ -4993,7 +5058,7 @@
       }
     ],
     "@stylistic/one-var-declaration-per-line": [0, "initializations"],
-    "@stylistic/operator-linebreak": [0],
+    "@stylistic/operator-linebreak": [0, null],
     "@stylistic/padded-blocks": [
       0,
       "always",
@@ -5028,6 +5093,7 @@
       0,
       {
         "int32Hint": false,
+        "ignoreOperators": [],
         "ignoreTypes": false
       }
     ],
@@ -5068,7 +5134,13 @@
     "@stylistic/ts/space-infix-ops": [0],
     "@stylistic/ts/type-annotation-spacing": [0],
     "@stylistic/type-annotation-spacing": [0, {}],
-    "@stylistic/type-generic-spacing": [0],
+    "@stylistic/type-generic-spacing": [
+      0,
+      {
+        "before": false,
+        "after": false
+      }
+    ],
     "@stylistic/type-named-tuple-spacing": [0],
     "@stylistic/wrap-iife": [
       0,
@@ -5373,6 +5445,7 @@
     "@typescript-eslint/no-unsafe-argument": [0],
     "@typescript-eslint/no-unsafe-assignment": [0],
     "@typescript-eslint/no-unsafe-call": [0],
+    "@typescript-eslint/no-unsafe-class-instance-assignment": [2],
     "@typescript-eslint/no-unsafe-declaration-merging": [2],
     "@typescript-eslint/no-unsafe-enum-assignment": [2],
     "@typescript-eslint/no-unsafe-enum-comparison": [2],
@@ -5548,8 +5621,8 @@
     "for-direction": [2],
     "func-call-spacing": [0],
     "func-style": [
-      1,
-      "expression",
+      0,
+      "declaration",
       {
         "allowArrowFunctions": false,
         "allowTypeAnnotation": false,
@@ -5801,7 +5874,7 @@
         "skipComments": true
       }
     ],
-    "max-nested-callbacks": [0, 3],
+    "max-nested-callbacks": [0, 5],
     "max-params": [
       1,
       {
@@ -5810,16 +5883,6 @@
     ],
     "max-statements-per-line": [0],
     "multiline-ternary": [0],
-    "new-cap": [
-      1,
-      {
-        "capIsNew": true,
-        "capIsNewExceptions": [],
-        "newIsCap": true,
-        "newIsCapExceptions": [],
-        "properties": true
-      }
-    ],
     "new-parens": [0],
     "newline-per-chained-call": [0],
     "no-alert": [1],
@@ -5929,6 +5992,16 @@
         "exceptions": []
       }
     ],
+    "no-implicit-coercion": [
+      1,
+      {
+        "allow": [],
+        "boolean": true,
+        "disallowTemplateShorthand": false,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": [
       1,
       {
@@ -5970,7 +6043,7 @@
     "no-multi-spaces": [0],
     "no-multi-str": [1],
     "no-multiple-empty-lines": [0],
-    "no-negated-condition": [1],
+    "no-negated-condition": [0],
     "no-nested-ternary": [0],
     "no-new": [0],
     "no-new-func": [1],
@@ -6115,7 +6188,6 @@
         "enforceForClassMembers": true
       }
     ],
-    "no-useless-concat": [1],
     "no-useless-constructor": [0],
     "no-useless-escape": [
       1,
@@ -6479,8 +6551,8 @@
     "unicorn/no-array-splice": [2],
     "unicorn/no-asterisk-prefix-in-documentation-comments": [0],
     "unicorn/no-async-iterator-callback": [2],
-    "unicorn/no-async-promise-finally": [2],
-    "unicorn/no-await-expression-member": [2],
+    "unicorn/no-async-promise-finally": [0],
+    "unicorn/no-await-expression-member": [0],
     "unicorn/no-await-in-promise-methods": [2],
     "unicorn/no-barrel-files": [0],
     "unicorn/no-blob-to-file": [2],
@@ -6522,6 +6594,7 @@
     "unicorn/no-immediate-mutation": [
       2,
       {
+        "checkCollections": true,
         "checkConditionals": false
       }
     ],
@@ -6655,9 +6728,9 @@
       }
     ],
     "unicorn/no-unreadable-for-of-expression": [0],
-    "unicorn/no-unreadable-iife": [2],
+    "unicorn/no-unreadable-iife": [0],
     "unicorn/no-unreadable-new-expression": [0],
-    "unicorn/no-unreadable-object-destructuring": [2],
+    "unicorn/no-unreadable-object-destructuring": [0],
     "unicorn/no-unsafe-buffer-conversion": [2],
     "unicorn/no-unsafe-dom-html": [0],
     "unicorn/no-unsafe-json-serialization": [2],
@@ -6898,6 +6971,12 @@
     "unicorn/prefer-object-iterable-methods": [2],
     "unicorn/prefer-observer-apis": [2],
     "unicorn/prefer-optional-catch-binding": [2],
+    "unicorn/prefer-options-parameter": [
+      2,
+      {
+        "checkWithoutOptionsObject": false
+      }
+    ],
     "unicorn/prefer-path2d": [2],
     "unicorn/prefer-private-class-fields": [2],
     "unicorn/prefer-promise-static-methods": [2],
@@ -6919,6 +6998,7 @@
     ],
     "unicorn/prefer-reflect-apply": [2],
     "unicorn/prefer-regexp-escape": [0],
+    "unicorn/prefer-regexp-exec": [2],
     "unicorn/prefer-regexp-test": [2],
     "unicorn/prefer-response-static-json": [2],
     "unicorn/prefer-scoped-selector": [2],
@@ -6932,7 +7012,7 @@
     "unicorn/prefer-set-size": [2],
     "unicorn/prefer-short-arrow-method": [0, "always"],
     "unicorn/prefer-short-escape-sequences": [2],
-    "unicorn/prefer-simple-condition-first": [1],
+    "unicorn/prefer-simple-condition-first": [0],
     "unicorn/prefer-simple-sort-comparator": [2],
     "unicorn/prefer-simplified-conditions": [
       2,
@@ -6949,7 +7029,12 @@
     ],
     "unicorn/prefer-single-object-destructuring": [2],
     "unicorn/prefer-single-replace": [2],
-    "unicorn/prefer-smaller-scope": [2],
+    "unicorn/prefer-smaller-scope": [
+      2,
+      {
+        "checkTypeAliases": true
+      }
+    ],
     "unicorn/prefer-split-limit": [2],
     "unicorn/prefer-spread": [2],
     "unicorn/prefer-string-match-all": [2],
@@ -6992,7 +7077,8 @@
       "always",
       {
         "checkVaryingBase": false,
-        "checkComputedMemberAccess": false
+        "checkComputedMemberAccess": false,
+        "checkNestedTernaries": false
       }
     ],
     "unicorn/prefer-then-catch": [0],
@@ -7000,8 +7086,18 @@
     "unicorn/prefer-top-level-await": [0],
     "unicorn/prefer-type-error": [2],
     "unicorn/prefer-type-literal-last": [2],
-    "unicorn/prefer-uint8array-base64": [0],
-    "unicorn/prefer-uint8array-hex": [0],
+    "unicorn/prefer-uint8array-base64": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
+    "unicorn/prefer-uint8array-hex": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
     "unicorn/prefer-unary-minus": [2],
     "unicorn/prefer-unicode-code-point-escapes": [2],
     "unicorn/prefer-url-can-parse": [2],
@@ -7029,6 +7125,7 @@
     "unicorn/require-passive-events": [2],
     "unicorn/require-post-message-target-origin": [0],
     "unicorn/require-proxy-trap-boolean-return": [2],
+    "unicorn/require-spread-parentheses": [2],
     "unicorn/require-text-decoder-streaming": [2],
     "unicorn/single-line-block-comment-style": [
       0,
@@ -7611,6 +7708,7 @@
     "@typescript-eslint/no-unsafe-argument": [0],
     "@typescript-eslint/no-unsafe-assignment": [0],
     "@typescript-eslint/no-unsafe-call": [0],
+    "@typescript-eslint/no-unsafe-class-instance-assignment": [2],
     "@typescript-eslint/no-unsafe-declaration-merging": [2],
     "@typescript-eslint/no-unsafe-enum-assignment": [2],
     "@typescript-eslint/no-unsafe-enum-comparison": [2],
@@ -7786,8 +7884,8 @@
     "for-direction": [2],
     "func-call-spacing": [0],
     "func-style": [
-      1,
-      "expression",
+      0,
+      "declaration",
       {
         "allowArrowFunctions": false,
         "allowTypeAnnotation": false,
@@ -7830,7 +7928,7 @@
         "skipComments": true
       }
     ],
-    "max-nested-callbacks": [0, 3],
+    "max-nested-callbacks": [0, 5],
     "max-params": [
       1,
       {
@@ -7839,16 +7937,6 @@
     ],
     "max-statements-per-line": [0],
     "multiline-ternary": [0],
-    "new-cap": [
-      1,
-      {
-        "capIsNew": true,
-        "capIsNewExceptions": [],
-        "newIsCap": true,
-        "newIsCapExceptions": [],
-        "properties": true
-      }
-    ],
     "new-parens": [0],
     "newline-per-chained-call": [0],
     "no-alert": [1],
@@ -7958,6 +8046,16 @@
         "exceptions": []
       }
     ],
+    "no-implicit-coercion": [
+      1,
+      {
+        "allow": [],
+        "boolean": true,
+        "disallowTemplateShorthand": false,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": [
       1,
       {
@@ -7999,7 +8097,7 @@
     "no-multi-spaces": [0],
     "no-multi-str": [1],
     "no-multiple-empty-lines": [0],
-    "no-negated-condition": [1],
+    "no-negated-condition": [0],
     "no-nested-ternary": [0],
     "no-new": [0],
     "no-new-func": [1],
@@ -8144,7 +8242,6 @@
         "enforceForClassMembers": true
       }
     ],
-    "no-useless-concat": [1],
     "no-useless-constructor": [0],
     "no-useless-escape": [
       1,
@@ -8493,8 +8590,8 @@
     "unicorn/no-array-splice": [2],
     "unicorn/no-asterisk-prefix-in-documentation-comments": [0],
     "unicorn/no-async-iterator-callback": [2],
-    "unicorn/no-async-promise-finally": [2],
-    "unicorn/no-await-expression-member": [2],
+    "unicorn/no-async-promise-finally": [0],
+    "unicorn/no-await-expression-member": [0],
     "unicorn/no-await-in-promise-methods": [2],
     "unicorn/no-barrel-files": [0],
     "unicorn/no-blob-to-file": [2],
@@ -8536,6 +8633,7 @@
     "unicorn/no-immediate-mutation": [
       2,
       {
+        "checkCollections": true,
         "checkConditionals": false
       }
     ],
@@ -8669,9 +8767,9 @@
       }
     ],
     "unicorn/no-unreadable-for-of-expression": [0],
-    "unicorn/no-unreadable-iife": [2],
+    "unicorn/no-unreadable-iife": [0],
     "unicorn/no-unreadable-new-expression": [0],
-    "unicorn/no-unreadable-object-destructuring": [2],
+    "unicorn/no-unreadable-object-destructuring": [0],
     "unicorn/no-unsafe-buffer-conversion": [2],
     "unicorn/no-unsafe-dom-html": [0],
     "unicorn/no-unsafe-json-serialization": [2],
@@ -8912,6 +9010,12 @@
     "unicorn/prefer-object-iterable-methods": [2],
     "unicorn/prefer-observer-apis": [2],
     "unicorn/prefer-optional-catch-binding": [2],
+    "unicorn/prefer-options-parameter": [
+      2,
+      {
+        "checkWithoutOptionsObject": false
+      }
+    ],
     "unicorn/prefer-path2d": [2],
     "unicorn/prefer-private-class-fields": [2],
     "unicorn/prefer-promise-static-methods": [2],
@@ -8933,6 +9037,7 @@
     ],
     "unicorn/prefer-reflect-apply": [2],
     "unicorn/prefer-regexp-escape": [0],
+    "unicorn/prefer-regexp-exec": [2],
     "unicorn/prefer-regexp-test": [2],
     "unicorn/prefer-response-static-json": [2],
     "unicorn/prefer-scoped-selector": [2],
@@ -8946,7 +9051,7 @@
     "unicorn/prefer-set-size": [2],
     "unicorn/prefer-short-arrow-method": [0, "always"],
     "unicorn/prefer-short-escape-sequences": [2],
-    "unicorn/prefer-simple-condition-first": [1],
+    "unicorn/prefer-simple-condition-first": [0],
     "unicorn/prefer-simple-sort-comparator": [2],
     "unicorn/prefer-simplified-conditions": [
       2,
@@ -8963,7 +9068,12 @@
     ],
     "unicorn/prefer-single-object-destructuring": [2],
     "unicorn/prefer-single-replace": [2],
-    "unicorn/prefer-smaller-scope": [2],
+    "unicorn/prefer-smaller-scope": [
+      2,
+      {
+        "checkTypeAliases": true
+      }
+    ],
     "unicorn/prefer-split-limit": [2],
     "unicorn/prefer-spread": [2],
     "unicorn/prefer-string-match-all": [2],
@@ -9006,7 +9116,8 @@
       "always",
       {
         "checkVaryingBase": false,
-        "checkComputedMemberAccess": false
+        "checkComputedMemberAccess": false,
+        "checkNestedTernaries": false
       }
     ],
     "unicorn/prefer-then-catch": [0],
@@ -9014,8 +9125,18 @@
     "unicorn/prefer-top-level-await": [0],
     "unicorn/prefer-type-error": [2],
     "unicorn/prefer-type-literal-last": [2],
-    "unicorn/prefer-uint8array-base64": [0],
-    "unicorn/prefer-uint8array-hex": [0],
+    "unicorn/prefer-uint8array-base64": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
+    "unicorn/prefer-uint8array-hex": [
+      0,
+      {
+        "checkBufferDecoding": true
+      }
+    ],
     "unicorn/prefer-unary-minus": [2],
     "unicorn/prefer-unicode-code-point-escapes": [2],
     "unicorn/prefer-url-can-parse": [2],
@@ -9043,6 +9164,7 @@
     "unicorn/require-passive-events": [2],
     "unicorn/require-post-message-target-origin": [0],
     "unicorn/require-proxy-trap-boolean-return": [2],
+    "unicorn/require-spread-parentheses": [2],
     "unicorn/require-text-decoder-streaming": [2],
     "unicorn/single-line-block-comment-style": [
       0,

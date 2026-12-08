@@ -6,28 +6,31 @@
     "constructor-super": "warn",
     "eqeqeq": [
       "warn",
-      [
-        "always",
-        {
-          "null": "ignore"
-        }
-      ]
+      "always",
+      {
+        "null": "ignore"
+      }
     ],
+    "eslint-js/dot-notation": "warn",
+    "eslint-js/no-octal-escape": "warn",
+    "eslint-js/no-restricted-syntax": ["warn", "WithStatement"],
+    "eslint-js/no-undef-init": "warn",
+    "eslint-js/one-var": ["warn", "never"],
+    "eslint-js/require-atomic-updates": "warn",
+    "eslint-js/strict": "warn",
     "for-direction": "warn",
-    "func-style": ["warn", ["expression"]],
+    "func-style": "allow",
     "getter-return": "warn",
-    "grouped-accessor-pairs": ["warn", ["setBeforeGet"]],
+    "grouped-accessor-pairs": ["warn", "setBeforeGet"],
     "id-match": [
       "warn",
-      [
-        "^(?:__|UNSAFE_)?[a-zA-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9_]*$|^_[a-zA-Z][a-zA-Z0-9]*$",
-        {
-          "ignoreDestructuring": true,
-          "properties": false,
-          "classFields": true,
-          "onlyDeclarations": false
-        }
-      ]
+      "^(?:__|UNSAFE_)?[a-zA-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9_]*$|^_[a-zA-Z][a-zA-Z0-9]*$",
+      {
+        "ignoreDestructuring": true,
+        "properties": false,
+        "classFields": true,
+        "onlyDeclarations": false
+      }
     ],
     "jsx_a11y/alt-text": "warn",
     "jsx_a11y/anchor-has-content": "warn",
@@ -64,27 +67,22 @@
     "jsx_a11y/role-supports-aria-props": "warn",
     "jsx_a11y/scope": "warn",
     "jsx_a11y/tabindex-no-positive": "warn",
-    "max-depth": ["warn", [5]],
+    "max-depth": ["warn", 5],
     "max-lines": [
       "warn",
-      [
-        {
-          "max": 1400,
-          "skipBlankLines": true,
-          "skipComments": true
-        }
-      ]
+      {
+        "max": 1400,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
     ],
-    "max-nested-callbacks": ["warn", [3]],
+    "max-nested-callbacks": ["warn", 5],
     "max-params": [
       "warn",
-      [
-        {
-          "max": 4
-        }
-      ]
+      {
+        "max": 4
+      }
     ],
-    "new-cap": "warn",
     "no-alert": "warn",
     "no-array-constructor": "warn",
     "no-async-promise-executor": "warn",
@@ -118,6 +116,14 @@
     "no-extra-label": "warn",
     "no-func-assign": "warn",
     "no-global-assign": "warn",
+    "no-implicit-coercion": [
+      "warn",
+      {
+        "boolean": true,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": "warn",
     "no-implied-eval": "warn",
     "no-import-assign": "warn",
@@ -130,7 +136,6 @@
     "no-loss-of-precision": "warn",
     "no-misleading-character-class": "warn",
     "no-multi-str": "warn",
-    "no-negated-condition": "warn",
     "no-new": "warn",
     "no-new-func": "warn",
     "no-new-native-nonconstructor": "warn",
@@ -142,13 +147,11 @@
     "no-proto": "warn",
     "no-restricted-exports": [
       "warn",
-      [
-        {
-          "restrictedNamedExports": ["then"]
-        }
-      ]
+      {
+        "restrictedNamedExports": ["then"]
+      }
     ],
-    "no-restricted-globals": ["warn", ["event"]],
+    "no-restricted-globals": ["warn", "event"],
     "no-script-url": "warn",
     "no-self-assign": "warn",
     "no-self-compare": "warn",
@@ -172,28 +175,24 @@
     "no-unsafe-optional-chaining": "warn",
     "no-unused-expressions": [
       "warn",
-      [
-        {
-          "allowShortCircuit": true,
-          "allowTernary": true
-        }
-      ]
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
     ],
     "no-unused-labels": "warn",
     "no-unused-private-class-members": "warn",
     "no-unused-vars": [
       "deny",
-      [
-        {
-          "vars": "all",
-          "varsIgnorePattern": "^_",
-          "args": "after-used",
-          "argsIgnorePattern": "^_",
-          "caughtErrors": "all",
-          "reportUsedIgnorePattern": false,
-          "ignoreRestSiblings": true
-        }
-      ]
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "reportUsedIgnorePattern": false,
+        "ignoreRestSiblings": true
+      }
     ],
     "no-useless-assignment": "warn",
     "no-useless-backreference": "warn",
@@ -207,7 +206,7 @@
     "no-useless-return": "warn",
     "no-var": "warn",
     "no-with": "warn",
-    "object-shorthand": ["warn", ["always"]],
+    "object-shorthand": ["warn", "always"],
     "oxc/approx-constant": "warn",
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
@@ -227,6 +226,14 @@
     "oxc/only-used-in-recursion": "warn",
     "oxc/uninvoked-array-callback": "warn",
     "prefer-arrow-callback": "warn",
+    "prefer-arrow/prefer-arrow-functions": [
+      "warn",
+      {
+        "disallowPrototype": false,
+        "singleReturnOnly": false,
+        "classPropertiesAllowed": false
+      }
+    ],
     "prefer-const": "warn",
     "prefer-exponentiation-operator": "warn",
     "prefer-numeric-literals": "warn",
@@ -236,6 +243,15 @@
     "prefer-rest-params": "warn",
     "prefer-spread": "warn",
     "preserve-caught-error": "warn",
+    "react-you-might-not-need-an-effect/no-adjust-state-on-prop-change": "warn",
+    "react-you-might-not-need-an-effect/no-chain-state-updates": "warn",
+    "react-you-might-not-need-an-effect/no-derived-state": "warn",
+    "react-you-might-not-need-an-effect/no-event-handler": "warn",
+    "react-you-might-not-need-an-effect/no-external-store-subscription": "warn",
+    "react-you-might-not-need-an-effect/no-initialize-state": "warn",
+    "react-you-might-not-need-an-effect/no-pass-data-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-pass-live-state-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change": "warn",
     "react/button-has-type": "warn",
     "react/capitalized-calls": "warn",
     "react/display-name": "warn",
@@ -249,24 +265,20 @@
     "react/immutability": "warn",
     "react/incompatible-library": "warn",
     "react/invariant": "warn",
-    "react/jsx-boolean-value": ["warn", ["never"]],
-    "react/jsx-curly-brace-presence": ["warn", ["never"]],
+    "react/jsx-boolean-value": ["warn", "never"],
+    "react/jsx-curly-brace-presence": ["warn", "never"],
     "react/jsx-filename-extension": [
       "warn",
-      [
-        {
-          "extensions": [".jsx", ".tsx"]
-        }
-      ]
+      {
+        "extensions": [".jsx", ".tsx"]
+      }
     ],
     "react/jsx-handler-names": [
       "warn",
-      [
-        {
-          "eventHandlerPrefix": "handle",
-          "eventHandlerPropPrefix": "on"
-        }
-      ]
+      {
+        "eventHandlerPrefix": "handle",
+        "eventHandlerPropPrefix": "on"
+      }
     ],
     "react/jsx-key": "warn",
     "react/jsx-no-comment-textnodes": "warn",
@@ -296,12 +308,10 @@
     "react/no-will-update-set-state": "warn",
     "react/only-export-components": [
       "warn",
-      [
-        {
-          "allowConstantExport": true,
-          "allowExportNames": ["getServerSideProps", "meta", "links", "headers", "loader", "action"]
-        }
-      ]
+      {
+        "allowConstantExport": true,
+        "allowExportNames": ["getServerSideProps", "meta", "links", "headers", "loader", "action"]
+      }
     ],
     "react/prefer-es6-class": "warn",
     "react/prefer-function-component": "warn",
@@ -325,46 +335,38 @@
     "symbol-description": "warn",
     "typescript/array-type": [
       "warn",
-      [
-        {
-          "default": "generic"
-        }
-      ]
+      {
+        "default": "generic"
+      }
     ],
     "typescript/await-thenable": "warn",
     "typescript/ban-ts-comment": [
       "warn",
-      [
-        {
-          "ts-expect-error": "allow-with-description"
-        }
-      ]
+      {
+        "ts-expect-error": "allow-with-description"
+      }
     ],
     "typescript/class-literal-property-style": "allow",
     "typescript/consistent-return": "warn",
-    "typescript/consistent-type-definitions": ["warn", ["type"]],
+    "typescript/consistent-type-definitions": ["warn", "type"],
     "typescript/consistent-type-imports": [
       "warn",
-      [
-        {
-          "disallowTypeAnnotations": false,
-          "fixStyle": "inline-type-imports"
-        }
-      ]
+      {
+        "disallowTypeAnnotations": false,
+        "fixStyle": "inline-type-imports"
+      }
     ],
     "typescript/explicit-member-accessibility": [
       "warn",
-      [
-        {
-          "accessibility": "no-public",
-          "overrides": {
-            "parameterProperties": "explicit"
-          }
+      {
+        "accessibility": "no-public",
+        "overrides": {
+          "parameterProperties": "explicit"
         }
-      ]
+      }
     ],
     "typescript/explicit-module-boundary-types": "allow",
-    "typescript/method-signature-style": ["warn", ["property"]],
+    "typescript/method-signature-style": ["warn", "property"],
     "typescript/no-array-delete": "warn",
     "typescript/no-base-to-string": "warn",
     "typescript/no-confusing-non-null-assertion": "warn",
@@ -383,6 +385,7 @@
     "typescript/no-meaningless-void-operator": "warn",
     "typescript/no-misused-new": "warn",
     "typescript/no-misused-spread": "warn",
+    "typescript/no-non-null-asserted-nullish-coalescing": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
     "typescript/no-non-null-assertion": "allow",
     "typescript/no-redundant-type-constituents": "warn",
@@ -390,11 +393,9 @@
     "typescript/no-unnecessary-boolean-literal-compare": "allow",
     "typescript/no-unnecessary-condition": [
       "warn",
-      [
-        {
-          "allowConstantLoopConditions": true
-        }
-      ]
+      {
+        "allowConstantLoopConditions": true
+      }
     ],
     "typescript/no-unnecessary-parameter-property-assignment": "warn",
     "typescript/no-unnecessary-qualifier": "warn",
@@ -408,6 +409,7 @@
     "typescript/no-unsafe-assignment": "allow",
     "typescript/no-unsafe-call": "allow",
     "typescript/no-unsafe-declaration-merging": "warn",
+    "typescript/no-unsafe-enum-assignment": "warn",
     "typescript/no-unsafe-enum-comparison": "warn",
     "typescript/no-unsafe-member-access": "allow",
     "typescript/no-unsafe-type-assertion": "warn",
@@ -419,40 +421,34 @@
     "typescript/prefer-namespace-keyword": "warn",
     "typescript/promise-function-async": [
       "warn",
-      [
-        {
-          "allowAny": true,
-          "allowedPromiseNames": [],
-          "checkArrowFunctions": true,
-          "checkFunctionDeclarations": true,
-          "checkFunctionExpressions": true,
-          "checkMethodDeclarations": true
-        }
-      ]
+      {
+        "allowAny": true,
+        "allowedPromiseNames": [],
+        "checkArrowFunctions": true,
+        "checkFunctionDeclarations": true,
+        "checkFunctionExpressions": true,
+        "checkMethodDeclarations": true
+      }
     ],
     "typescript/require-array-sort-compare": "warn",
     "typescript/require-await": "allow",
     "typescript/restrict-plus-operands": [
       "deny",
-      [
-        {
-          "allowAny": false,
-          "allowBoolean": false,
-          "allowNullish": false,
-          "allowNumberAndString": true,
-          "allowRegExp": false
-        }
-      ]
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": true,
+        "allowRegExp": false
+      }
     ],
     "typescript/restrict-template-expressions": "allow",
-    "typescript/return-await": ["warn", ["in-try-catch"]],
+    "typescript/return-await": ["warn", "in-try-catch"],
     "typescript/switch-exhaustiveness-check": [
       "warn",
-      [
-        {
-          "considerDefaultExhaustiveForUnions": true
-        }
-      ]
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
     ],
     "typescript/triple-slash-reference": "warn",
     "typescript/unbound-method": "warn",
@@ -473,6 +469,7 @@
     "unicorn/no-instanceof-builtins": "warn",
     "unicorn/no-invalid-fetch-options": "warn",
     "unicorn/no-invalid-remove-event-listener": "warn",
+    "unicorn/no-negated-condition": "warn",
     "unicorn/no-nested-ternary": "allow",
     "unicorn/no-new-array": "warn",
     "unicorn/no-null": "allow",
@@ -480,6 +477,7 @@
     "unicorn/no-single-promise-in-promise-methods": "allow",
     "unicorn/no-thenable": "warn",
     "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-error-capture-stack-trace": "warn",
     "unicorn/no-useless-fallback-in-spread": "warn",
     "unicorn/no-useless-length-check": "warn",
     "unicorn/no-useless-spread": "warn",
@@ -496,7 +494,7 @@
     "unicorn/require-post-message-target-origin": "warn",
     "use-isnan": "warn",
     "valid-typeof": "warn",
-    "yoda": ["warn", ["never"]]
+    "yoda": ["warn", "never"]
   },
   "main.ts": {
     "accessor-pairs": "warn",
@@ -505,28 +503,31 @@
     "constructor-super": "warn",
     "eqeqeq": [
       "warn",
-      [
-        "always",
-        {
-          "null": "ignore"
-        }
-      ]
+      "always",
+      {
+        "null": "ignore"
+      }
     ],
+    "eslint-js/dot-notation": "warn",
+    "eslint-js/no-octal-escape": "warn",
+    "eslint-js/no-restricted-syntax": ["warn", "WithStatement"],
+    "eslint-js/no-undef-init": "warn",
+    "eslint-js/one-var": ["warn", "never"],
+    "eslint-js/require-atomic-updates": "warn",
+    "eslint-js/strict": "warn",
     "for-direction": "warn",
-    "func-style": ["warn", ["expression"]],
+    "func-style": "allow",
     "getter-return": "warn",
-    "grouped-accessor-pairs": ["warn", ["setBeforeGet"]],
+    "grouped-accessor-pairs": ["warn", "setBeforeGet"],
     "id-match": [
       "warn",
-      [
-        "^(?:__|UNSAFE_)?[a-zA-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9_]*$|^_[a-zA-Z][a-zA-Z0-9]*$",
-        {
-          "ignoreDestructuring": true,
-          "properties": false,
-          "classFields": true,
-          "onlyDeclarations": false
-        }
-      ]
+      "^(?:__|UNSAFE_)?[a-zA-Z][a-zA-Z0-9]*$|^[A-Z][A-Z0-9_]*$|^_[a-zA-Z][a-zA-Z0-9]*$",
+      {
+        "ignoreDestructuring": true,
+        "properties": false,
+        "classFields": true,
+        "onlyDeclarations": false
+      }
     ],
     "jsx_a11y/alt-text": "warn",
     "jsx_a11y/anchor-has-content": "warn",
@@ -563,27 +564,22 @@
     "jsx_a11y/role-supports-aria-props": "warn",
     "jsx_a11y/scope": "warn",
     "jsx_a11y/tabindex-no-positive": "warn",
-    "max-depth": ["warn", [5]],
+    "max-depth": ["warn", 5],
     "max-lines": [
       "warn",
-      [
-        {
-          "max": 1400,
-          "skipBlankLines": true,
-          "skipComments": true
-        }
-      ]
+      {
+        "max": 1400,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
     ],
-    "max-nested-callbacks": ["warn", [3]],
+    "max-nested-callbacks": ["warn", 5],
     "max-params": [
       "warn",
-      [
-        {
-          "max": 4
-        }
-      ]
+      {
+        "max": 4
+      }
     ],
-    "new-cap": "warn",
     "no-alert": "warn",
     "no-array-constructor": "warn",
     "no-async-promise-executor": "warn",
@@ -617,6 +613,14 @@
     "no-extra-label": "warn",
     "no-func-assign": "warn",
     "no-global-assign": "warn",
+    "no-implicit-coercion": [
+      "warn",
+      {
+        "boolean": true,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": "warn",
     "no-implied-eval": "warn",
     "no-import-assign": "warn",
@@ -629,7 +633,6 @@
     "no-loss-of-precision": "warn",
     "no-misleading-character-class": "warn",
     "no-multi-str": "warn",
-    "no-negated-condition": "warn",
     "no-new": "warn",
     "no-new-func": "warn",
     "no-new-native-nonconstructor": "warn",
@@ -641,13 +644,11 @@
     "no-proto": "warn",
     "no-restricted-exports": [
       "warn",
-      [
-        {
-          "restrictedNamedExports": ["then"]
-        }
-      ]
+      {
+        "restrictedNamedExports": ["then"]
+      }
     ],
-    "no-restricted-globals": ["warn", ["event"]],
+    "no-restricted-globals": ["warn", "event"],
     "no-script-url": "warn",
     "no-self-assign": "warn",
     "no-self-compare": "warn",
@@ -671,28 +672,24 @@
     "no-unsafe-optional-chaining": "warn",
     "no-unused-expressions": [
       "warn",
-      [
-        {
-          "allowShortCircuit": true,
-          "allowTernary": true
-        }
-      ]
+      {
+        "allowShortCircuit": true,
+        "allowTernary": true
+      }
     ],
     "no-unused-labels": "warn",
     "no-unused-private-class-members": "warn",
     "no-unused-vars": [
       "deny",
-      [
-        {
-          "vars": "all",
-          "varsIgnorePattern": "^_",
-          "args": "after-used",
-          "argsIgnorePattern": "^_",
-          "caughtErrors": "all",
-          "reportUsedIgnorePattern": false,
-          "ignoreRestSiblings": true
-        }
-      ]
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "reportUsedIgnorePattern": false,
+        "ignoreRestSiblings": true
+      }
     ],
     "no-useless-assignment": "warn",
     "no-useless-backreference": "warn",
@@ -706,7 +703,7 @@
     "no-useless-return": "warn",
     "no-var": "warn",
     "no-with": "warn",
-    "object-shorthand": ["warn", ["always"]],
+    "object-shorthand": ["warn", "always"],
     "oxc/approx-constant": "warn",
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
@@ -726,6 +723,14 @@
     "oxc/only-used-in-recursion": "warn",
     "oxc/uninvoked-array-callback": "warn",
     "prefer-arrow-callback": "warn",
+    "prefer-arrow/prefer-arrow-functions": [
+      "warn",
+      {
+        "disallowPrototype": false,
+        "singleReturnOnly": false,
+        "classPropertiesAllowed": false
+      }
+    ],
     "prefer-const": "warn",
     "prefer-exponentiation-operator": "warn",
     "prefer-numeric-literals": "warn",
@@ -735,6 +740,15 @@
     "prefer-rest-params": "warn",
     "prefer-spread": "warn",
     "preserve-caught-error": "warn",
+    "react-you-might-not-need-an-effect/no-adjust-state-on-prop-change": "warn",
+    "react-you-might-not-need-an-effect/no-chain-state-updates": "warn",
+    "react-you-might-not-need-an-effect/no-derived-state": "warn",
+    "react-you-might-not-need-an-effect/no-event-handler": "warn",
+    "react-you-might-not-need-an-effect/no-external-store-subscription": "warn",
+    "react-you-might-not-need-an-effect/no-initialize-state": "warn",
+    "react-you-might-not-need-an-effect/no-pass-data-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-pass-live-state-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change": "warn",
     "react/button-has-type": "warn",
     "react/capitalized-calls": "warn",
     "react/display-name": "warn",
@@ -748,24 +762,20 @@
     "react/immutability": "warn",
     "react/incompatible-library": "warn",
     "react/invariant": "warn",
-    "react/jsx-boolean-value": ["warn", ["never"]],
-    "react/jsx-curly-brace-presence": ["warn", ["never"]],
+    "react/jsx-boolean-value": ["warn", "never"],
+    "react/jsx-curly-brace-presence": ["warn", "never"],
     "react/jsx-filename-extension": [
       "warn",
-      [
-        {
-          "extensions": [".jsx", ".tsx"]
-        }
-      ]
+      {
+        "extensions": [".jsx", ".tsx"]
+      }
     ],
     "react/jsx-handler-names": [
       "warn",
-      [
-        {
-          "eventHandlerPrefix": "handle",
-          "eventHandlerPropPrefix": "on"
-        }
-      ]
+      {
+        "eventHandlerPrefix": "handle",
+        "eventHandlerPropPrefix": "on"
+      }
     ],
     "react/jsx-key": "warn",
     "react/jsx-no-comment-textnodes": "warn",
@@ -795,12 +805,10 @@
     "react/no-will-update-set-state": "warn",
     "react/only-export-components": [
       "warn",
-      [
-        {
-          "allowConstantExport": true,
-          "allowExportNames": ["getServerSideProps", "meta", "links", "headers", "loader", "action"]
-        }
-      ]
+      {
+        "allowConstantExport": true,
+        "allowExportNames": ["getServerSideProps", "meta", "links", "headers", "loader", "action"]
+      }
     ],
     "react/prefer-es6-class": "warn",
     "react/prefer-function-component": "warn",
@@ -824,46 +832,38 @@
     "symbol-description": "warn",
     "typescript/array-type": [
       "warn",
-      [
-        {
-          "default": "generic"
-        }
-      ]
+      {
+        "default": "generic"
+      }
     ],
     "typescript/await-thenable": "warn",
     "typescript/ban-ts-comment": [
       "warn",
-      [
-        {
-          "ts-expect-error": "allow-with-description"
-        }
-      ]
+      {
+        "ts-expect-error": "allow-with-description"
+      }
     ],
     "typescript/class-literal-property-style": "allow",
     "typescript/consistent-return": "warn",
-    "typescript/consistent-type-definitions": ["warn", ["type"]],
+    "typescript/consistent-type-definitions": ["warn", "type"],
     "typescript/consistent-type-imports": [
       "warn",
-      [
-        {
-          "disallowTypeAnnotations": false,
-          "fixStyle": "inline-type-imports"
-        }
-      ]
+      {
+        "disallowTypeAnnotations": false,
+        "fixStyle": "inline-type-imports"
+      }
     ],
     "typescript/explicit-member-accessibility": [
       "warn",
-      [
-        {
-          "accessibility": "no-public",
-          "overrides": {
-            "parameterProperties": "explicit"
-          }
+      {
+        "accessibility": "no-public",
+        "overrides": {
+          "parameterProperties": "explicit"
         }
-      ]
+      }
     ],
     "typescript/explicit-module-boundary-types": "warn",
-    "typescript/method-signature-style": ["warn", ["property"]],
+    "typescript/method-signature-style": ["warn", "property"],
     "typescript/no-array-delete": "warn",
     "typescript/no-base-to-string": "warn",
     "typescript/no-confusing-non-null-assertion": "warn",
@@ -882,6 +882,7 @@
     "typescript/no-meaningless-void-operator": "warn",
     "typescript/no-misused-new": "warn",
     "typescript/no-misused-spread": "warn",
+    "typescript/no-non-null-asserted-nullish-coalescing": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
     "typescript/no-non-null-assertion": "allow",
     "typescript/no-redundant-type-constituents": "warn",
@@ -889,11 +890,9 @@
     "typescript/no-unnecessary-boolean-literal-compare": "allow",
     "typescript/no-unnecessary-condition": [
       "warn",
-      [
-        {
-          "allowConstantLoopConditions": true
-        }
-      ]
+      {
+        "allowConstantLoopConditions": true
+      }
     ],
     "typescript/no-unnecessary-parameter-property-assignment": "warn",
     "typescript/no-unnecessary-qualifier": "warn",
@@ -907,6 +906,7 @@
     "typescript/no-unsafe-assignment": "allow",
     "typescript/no-unsafe-call": "allow",
     "typescript/no-unsafe-declaration-merging": "warn",
+    "typescript/no-unsafe-enum-assignment": "warn",
     "typescript/no-unsafe-enum-comparison": "warn",
     "typescript/no-unsafe-member-access": "allow",
     "typescript/no-unsafe-type-assertion": "warn",
@@ -918,40 +918,34 @@
     "typescript/prefer-namespace-keyword": "warn",
     "typescript/promise-function-async": [
       "warn",
-      [
-        {
-          "allowAny": true,
-          "allowedPromiseNames": [],
-          "checkArrowFunctions": true,
-          "checkFunctionDeclarations": true,
-          "checkFunctionExpressions": true,
-          "checkMethodDeclarations": true
-        }
-      ]
+      {
+        "allowAny": true,
+        "allowedPromiseNames": [],
+        "checkArrowFunctions": true,
+        "checkFunctionDeclarations": true,
+        "checkFunctionExpressions": true,
+        "checkMethodDeclarations": true
+      }
     ],
     "typescript/require-array-sort-compare": "warn",
     "typescript/require-await": "allow",
     "typescript/restrict-plus-operands": [
       "deny",
-      [
-        {
-          "allowAny": false,
-          "allowBoolean": false,
-          "allowNullish": false,
-          "allowNumberAndString": true,
-          "allowRegExp": false
-        }
-      ]
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": true,
+        "allowRegExp": false
+      }
     ],
     "typescript/restrict-template-expressions": "allow",
-    "typescript/return-await": ["warn", ["in-try-catch"]],
+    "typescript/return-await": ["warn", "in-try-catch"],
     "typescript/switch-exhaustiveness-check": [
       "warn",
-      [
-        {
-          "considerDefaultExhaustiveForUnions": true
-        }
-      ]
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
     ],
     "typescript/triple-slash-reference": "warn",
     "typescript/unbound-method": "warn",
@@ -972,6 +966,7 @@
     "unicorn/no-instanceof-builtins": "warn",
     "unicorn/no-invalid-fetch-options": "warn",
     "unicorn/no-invalid-remove-event-listener": "warn",
+    "unicorn/no-negated-condition": "warn",
     "unicorn/no-nested-ternary": "allow",
     "unicorn/no-new-array": "warn",
     "unicorn/no-null": "allow",
@@ -979,6 +974,7 @@
     "unicorn/no-single-promise-in-promise-methods": "allow",
     "unicorn/no-thenable": "warn",
     "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-error-capture-stack-trace": "warn",
     "unicorn/no-useless-fallback-in-spread": "warn",
     "unicorn/no-useless-length-check": "warn",
     "unicorn/no-useless-spread": "warn",
@@ -995,7 +991,7 @@
     "unicorn/require-post-message-target-origin": "warn",
     "use-isnan": "warn",
     "valid-typeof": "warn",
-    "yoda": ["warn", ["never"]]
+    "yoda": ["warn", "never"]
   },
   "main.test.tsx": {
     "accessor-pairs": "warn",
@@ -1004,18 +1000,23 @@
     "constructor-super": "warn",
     "eqeqeq": [
       "warn",
-      [
-        "always",
-        {
-          "null": "ignore"
-        }
-      ]
+      "always",
+      {
+        "null": "ignore"
+      }
     ],
     "eslint-js/camelcase": "allow",
+    "eslint-js/dot-notation": "warn",
+    "eslint-js/no-octal-escape": "warn",
+    "eslint-js/no-restricted-syntax": ["warn", "WithStatement"],
+    "eslint-js/no-undef-init": "warn",
+    "eslint-js/one-var": ["warn", "never"],
+    "eslint-js/require-atomic-updates": "warn",
+    "eslint-js/strict": "warn",
     "for-direction": "warn",
-    "func-style": ["warn", ["expression"]],
+    "func-style": "allow",
     "getter-return": "warn",
-    "grouped-accessor-pairs": ["warn", ["setBeforeGet"]],
+    "grouped-accessor-pairs": ["warn", "setBeforeGet"],
     "id-match": "allow",
     "jsx_a11y/alt-text": "warn",
     "jsx_a11y/anchor-has-content": "warn",
@@ -1055,24 +1056,19 @@
     "max-depth": "allow",
     "max-lines": [
       "warn",
-      [
-        {
-          "max": 1400,
-          "skipBlankLines": true,
-          "skipComments": true
-        }
-      ]
+      {
+        "max": 1400,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
     ],
     "max-nested-callbacks": "allow",
     "max-params": [
       "warn",
-      [
-        {
-          "max": 4
-        }
-      ]
+      {
+        "max": 4
+      }
     ],
-    "new-cap": "warn",
     "no-alert": "warn",
     "no-array-constructor": "warn",
     "no-async-promise-executor": "warn",
@@ -1106,6 +1102,14 @@
     "no-extra-label": "warn",
     "no-func-assign": "warn",
     "no-global-assign": "warn",
+    "no-implicit-coercion": [
+      "warn",
+      {
+        "boolean": true,
+        "number": false,
+        "string": false
+      }
+    ],
     "no-implicit-globals": "warn",
     "no-implied-eval": "warn",
     "no-import-assign": "warn",
@@ -1118,7 +1122,6 @@
     "no-loss-of-precision": "warn",
     "no-misleading-character-class": "warn",
     "no-multi-str": "warn",
-    "no-negated-condition": "warn",
     "no-new": "allow",
     "no-new-func": "warn",
     "no-new-native-nonconstructor": "warn",
@@ -1131,13 +1134,11 @@
     "no-proto": "warn",
     "no-restricted-exports": [
       "warn",
-      [
-        {
-          "restrictedNamedExports": ["then"]
-        }
-      ]
+      {
+        "restrictedNamedExports": ["then"]
+      }
     ],
-    "no-restricted-globals": ["warn", ["event"]],
+    "no-restricted-globals": ["warn", "event"],
     "no-script-url": "warn",
     "no-self-assign": "warn",
     "no-self-compare": "warn",
@@ -1164,17 +1165,15 @@
     "no-unused-private-class-members": "warn",
     "no-unused-vars": [
       "deny",
-      [
-        {
-          "vars": "all",
-          "varsIgnorePattern": "^_",
-          "args": "after-used",
-          "argsIgnorePattern": "^_",
-          "caughtErrors": "all",
-          "reportUsedIgnorePattern": false,
-          "ignoreRestSiblings": true
-        }
-      ]
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "caughtErrors": "all",
+        "reportUsedIgnorePattern": false,
+        "ignoreRestSiblings": true
+      }
     ],
     "no-useless-assignment": "warn",
     "no-useless-backreference": "warn",
@@ -1188,7 +1187,7 @@
     "no-useless-return": "warn",
     "no-var": "warn",
     "no-with": "warn",
-    "object-shorthand": ["warn", ["always"]],
+    "object-shorthand": ["warn", "always"],
     "oxc/approx-constant": "warn",
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
@@ -1208,6 +1207,14 @@
     "oxc/only-used-in-recursion": "warn",
     "oxc/uninvoked-array-callback": "warn",
     "prefer-arrow-callback": "allow",
+    "prefer-arrow/prefer-arrow-functions": [
+      "warn",
+      {
+        "disallowPrototype": false,
+        "singleReturnOnly": false,
+        "classPropertiesAllowed": false
+      }
+    ],
     "prefer-const": "warn",
     "prefer-exponentiation-operator": "warn",
     "prefer-numeric-literals": "warn",
@@ -1217,6 +1224,15 @@
     "prefer-rest-params": "warn",
     "prefer-spread": "warn",
     "preserve-caught-error": "warn",
+    "react-you-might-not-need-an-effect/no-adjust-state-on-prop-change": "warn",
+    "react-you-might-not-need-an-effect/no-chain-state-updates": "warn",
+    "react-you-might-not-need-an-effect/no-derived-state": "warn",
+    "react-you-might-not-need-an-effect/no-event-handler": "warn",
+    "react-you-might-not-need-an-effect/no-external-store-subscription": "warn",
+    "react-you-might-not-need-an-effect/no-initialize-state": "warn",
+    "react-you-might-not-need-an-effect/no-pass-data-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-pass-live-state-to-parent": "warn",
+    "react-you-might-not-need-an-effect/no-reset-all-state-on-prop-change": "warn",
     "react/button-has-type": "warn",
     "react/capitalized-calls": "warn",
     "react/display-name": "allow",
@@ -1230,24 +1246,20 @@
     "react/immutability": "warn",
     "react/incompatible-library": "warn",
     "react/invariant": "warn",
-    "react/jsx-boolean-value": ["warn", ["never"]],
-    "react/jsx-curly-brace-presence": ["warn", ["never"]],
+    "react/jsx-boolean-value": ["warn", "never"],
+    "react/jsx-curly-brace-presence": ["warn", "never"],
     "react/jsx-filename-extension": [
       "warn",
-      [
-        {
-          "extensions": [".jsx", ".tsx"]
-        }
-      ]
+      {
+        "extensions": [".jsx", ".tsx"]
+      }
     ],
     "react/jsx-handler-names": [
       "warn",
-      [
-        {
-          "eventHandlerPrefix": "handle",
-          "eventHandlerPropPrefix": "on"
-        }
-      ]
+      {
+        "eventHandlerPrefix": "handle",
+        "eventHandlerPropPrefix": "on"
+      }
     ],
     "react/jsx-key": "warn",
     "react/jsx-no-comment-textnodes": "warn",
@@ -1298,47 +1310,39 @@
     "symbol-description": "warn",
     "typescript/array-type": [
       "warn",
-      [
-        {
-          "default": "generic"
-        }
-      ]
+      {
+        "default": "generic"
+      }
     ],
     "typescript/await-thenable": "warn",
     "typescript/ban-ts-comment": [
       "warn",
-      [
-        {
-          "ts-expect-error": "allow-with-description"
-        }
-      ]
+      {
+        "ts-expect-error": "allow-with-description"
+      }
     ],
     "typescript/class-literal-property-style": "allow",
     "typescript/consistent-return": "warn",
     "typescript/consistent-type-assertions": "allow",
-    "typescript/consistent-type-definitions": ["warn", ["type"]],
+    "typescript/consistent-type-definitions": ["warn", "type"],
     "typescript/consistent-type-imports": [
       "warn",
-      [
-        {
-          "disallowTypeAnnotations": false,
-          "fixStyle": "inline-type-imports"
-        }
-      ]
+      {
+        "disallowTypeAnnotations": false,
+        "fixStyle": "inline-type-imports"
+      }
     ],
     "typescript/explicit-member-accessibility": [
       "warn",
-      [
-        {
-          "accessibility": "no-public",
-          "overrides": {
-            "parameterProperties": "explicit"
-          }
+      {
+        "accessibility": "no-public",
+        "overrides": {
+          "parameterProperties": "explicit"
         }
-      ]
+      }
     ],
     "typescript/explicit-module-boundary-types": "allow",
-    "typescript/method-signature-style": ["warn", ["property"]],
+    "typescript/method-signature-style": ["warn", "property"],
     "typescript/no-array-delete": "warn",
     "typescript/no-base-to-string": "warn",
     "typescript/no-confusing-non-null-assertion": "warn",
@@ -1357,6 +1361,7 @@
     "typescript/no-meaningless-void-operator": "warn",
     "typescript/no-misused-new": "warn",
     "typescript/no-misused-spread": "warn",
+    "typescript/no-non-null-asserted-nullish-coalescing": "warn",
     "typescript/no-non-null-asserted-optional-chain": "warn",
     "typescript/no-non-null-assertion": "allow",
     "typescript/no-redundant-type-constituents": "warn",
@@ -1375,6 +1380,7 @@
     "typescript/no-unsafe-assignment": "allow",
     "typescript/no-unsafe-call": "allow",
     "typescript/no-unsafe-declaration-merging": "warn",
+    "typescript/no-unsafe-enum-assignment": "warn",
     "typescript/no-unsafe-enum-comparison": "warn",
     "typescript/no-unsafe-member-access": "allow",
     "typescript/no-unsafe-return": "allow",
@@ -1390,25 +1396,21 @@
     "typescript/require-await": "allow",
     "typescript/restrict-plus-operands": [
       "deny",
-      [
-        {
-          "allowAny": false,
-          "allowBoolean": false,
-          "allowNullish": false,
-          "allowNumberAndString": true,
-          "allowRegExp": false
-        }
-      ]
+      {
+        "allowAny": false,
+        "allowBoolean": false,
+        "allowNullish": false,
+        "allowNumberAndString": true,
+        "allowRegExp": false
+      }
     ],
     "typescript/restrict-template-expressions": "allow",
-    "typescript/return-await": ["warn", ["in-try-catch"]],
+    "typescript/return-await": ["warn", "in-try-catch"],
     "typescript/switch-exhaustiveness-check": [
       "warn",
-      [
-        {
-          "considerDefaultExhaustiveForUnions": true
-        }
-      ]
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
     ],
     "typescript/triple-slash-reference": "warn",
     "typescript/unbound-method": "allow",
@@ -1429,6 +1431,7 @@
     "unicorn/no-instanceof-builtins": "warn",
     "unicorn/no-invalid-fetch-options": "warn",
     "unicorn/no-invalid-remove-event-listener": "warn",
+    "unicorn/no-negated-condition": "warn",
     "unicorn/no-nested-ternary": "allow",
     "unicorn/no-new-array": "warn",
     "unicorn/no-null": "allow",
@@ -1436,6 +1439,7 @@
     "unicorn/no-single-promise-in-promise-methods": "allow",
     "unicorn/no-thenable": "warn",
     "unicorn/no-unnecessary-await": "warn",
+    "unicorn/no-useless-error-capture-stack-trace": "warn",
     "unicorn/no-useless-fallback-in-spread": "warn",
     "unicorn/no-useless-length-check": "warn",
     "unicorn/no-useless-spread": "warn",
@@ -1454,6 +1458,6 @@
     "unicorn/require-post-message-target-origin": "warn",
     "use-isnan": "warn",
     "valid-typeof": "warn",
-    "yoda": ["warn", ["never"]]
+    "yoda": ["warn", "never"]
   }
 }

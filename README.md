@@ -1,6 +1,6 @@
 # configs
 
-**Best practice configs for [ESLint](https://eslint.org/), [Oxlint](https://oxc.rs/docs/guide/usage/linter), [Prettier](https://prettier.io/), [Oxfmt](https://oxc.rs/docs/guide/usage/formatter), [TypeScript](https://www.typescriptlang.org/) & friends. By [Peerigon](https://www.peerigon.com/).**
+**Best practice configs for [ESLint](https://eslint.org/), [Oxlint](https://oxc.rs/docs/guide/usage/linter), [Oxfmt](https://oxc.rs/docs/guide/usage/formatter), [TypeScript](https://www.typescriptlang.org/) & friends. By [Peerigon](https://www.peerigon.com/).**
 
 [![Version on NPM](https://img.shields.io/npm/v/@peerigon/configs?style=for-the-badge)](https://www.npmjs.com/package/@peerigon/configs)
 [![Version on JSR](https://img.shields.io/jsr/v/@peerigon/configs?style=for-the-badge)](https://jsr.io/@peerigon/configs)
@@ -14,14 +14,13 @@
 npm install @peerigon/configs  --save-dev
 ```
 
-This package requires Node.js 22 or newer.
+This package requires Node.js 22.13 or newer.
 
 Also checkout the instructions for each respective config:
 
 - [ESLint](/eslint/README.md)
 - [Oxlint](/oxlint/README.md) (best-effort opt-in alternative; see also [GAPS](/oxlint/GAPS.md))
-- [Prettier](/prettier/README.md)
-- [Oxfmt](/oxfmt/README.md) (best-effort opt-in alternative to Prettier — pick one; see also [GAPS](/oxfmt/GAPS.md))
+- [Oxfmt](/oxfmt/README.md)
 - [TypeScript](/typescript/README.md)
 - [Semantic release](/semantic-release/README.md)
 - [VSCode](/.vscode/README.md)
@@ -30,10 +29,12 @@ Also checkout the instructions for each respective config:
 
 Furthermore, this package also contains [rules and instructions for AI coding agents](./ai/README.md) that are based on the configurations.
 
-If you want your AI coding agent to stick to our configs and coding principles, put this in your project-specific rules file (like `CLAUDE.md`, `.cursor/rules.mdc`, etc.):
+If you want your AI coding agent to stick to our configs and coding principles, put this in your project-specific rules file (`AGENTS.md`, `.cursor/rules.mdc`, etc.; see [`ai/README.md`](./ai/README.md)):
 
 ```md
-**Important**: You **must** follow [these rules](./node_modules/@peerigon/configs/ai/rules.mdc) and its language-specific rules referenced in that file.
+Follow [these rules](./node_modules/@peerigon/configs/ai/rules.mdc) and the language-specific guides they reference.
+
+@node_modules/@peerigon/configs/ai/rules.mdc
 ```
 
 ## Philosophy
@@ -53,17 +54,14 @@ Our configs have been designed with these assumptions in mind.
 
 ### Formatting
 
-Formatting should follow the community standard. Our config is therefore based on Prettier's default config. Besides that it also:
+Formatting should follow the community standard. Our [Oxfmt](/oxfmt/README.md) config is therefore based on Oxfmt's defaults (which follow Prettier's style). Besides that it also:
 
 - sorts `import` statements
 - formats JSDoc comments
 - formats and sorts `package.json` fields
-- formats and sorts CSS properties
 - sorts Tailwind CSS class names
 
 This makes git diffs smaller and reviewing them more focussed.
-
-[Oxfmt](/oxfmt/README.md) is available as a best-effort, opt-in alternative to Prettier. Pick one formatter per project — do not run both (defaults and plugin coverage differ; see [oxfmt/GAPS.md](/oxfmt/GAPS.md)).
 
 ### Linting
 
@@ -75,6 +73,7 @@ Our linting rules:
 
 - are mostly based on recommended sets
 - use type information to catch logic bugs
+- keep style rules without an autofix only where they buy long-term consistency (naming, modern idioms). Most code is written by coding agents now, and agents copy the code around them, so consistency compounds, while every report costs an edit loop
 - highlight a11y problems
 - are less strict in tests
 
