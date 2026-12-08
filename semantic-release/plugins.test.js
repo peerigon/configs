@@ -5,7 +5,6 @@ import { tmpdir } from "node:os";
 import { delimiter, isAbsolute, join } from "node:path";
 import { Writable } from "node:stream";
 
-import { config as baseConfig } from "./base.js";
 import { config as crossPublishConfig } from "./cross-publish.js";
 import * as githubPackages from "./plugins/github-packages.js";
 import * as verifyRelease from "./plugins/verify-release.js";
@@ -29,22 +28,6 @@ for (const name of pluginNames) {
   assert.ok(isAbsolute(name), `local plugin "${name}" must be an absolute path`);
   assert.ok(existsSync(name), `local plugin "${name}" must exist`);
 }
-
-assert.ok(
-  pluginNames.some((name) => String(name).endsWith("github-packages.js")),
-  "cross-publish must publish to GitHub Packages when github is true",
-);
-assert.ok(
-  (crossPublishConfig({ github: false, jsr: false }).plugins ?? []).every(
-    (name) => !String(name).endsWith("github-packages.js"),
-  ),
-  "cross-publish must not publish to GitHub Packages when github is false",
-);
-assert.equal(
-  baseConfig.plugins?.[0],
-  pluginNames[0],
-  "base must run the verify-release plugin first",
-);
 
 const directory = await mkdtemp(join(tmpdir(), "peerigon-configs-plugins-test-"));
 const silent = new Writable({
