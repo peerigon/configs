@@ -8,7 +8,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { run } from "./run.js";
+import { run, SemanticReleaseError } from "./run.js";
 
 /** @typedef {import("./run.js").PluginContext} PluginContext */
 
@@ -26,8 +26,10 @@ async function withGithubUserconfig(context, callback) {
   const { GITHUB_TOKEN: token } = context.env;
 
   if (!token) {
-    throw new Error(
-      "GITHUB_TOKEN is not set. It is required to publish to GitHub Packages. Set it or disable GitHub publishing with `config({ github: false, jsr: true })`.",
+    throw new SemanticReleaseError(
+      "GITHUB_TOKEN is not set. It is required to publish to GitHub Packages.",
+      "ENOGHPACKAGESTOKEN",
+      "Set the `GITHUB_TOKEN` environment variable (with `packages: write` permission) or disable GitHub publishing with `config({ github: false, jsr: true })` from `@peerigon/configs/semantic-release/cross-publish`.",
     );
   }
 
@@ -53,7 +55,15 @@ async function withGithubUserconfig(context, callback) {
  */
 export async function verifyConditions(_pluginConfig, context) {
   await withGithubUserconfig(context, async (userconfig) => {
-    await run("npm", ["whoami", "--userconfig", userconfig], context);
+    try {
+      await run("npm", ["whoami", "--userconfig", userconfig], context);
+    } catch {
+      throw new SemanticReleaseError(
+        "GITHUB_TOKEN is not valid for GitHub Packages.",
+        "EGHPACKAGESAUTH",
+        "`npm whoami` against `https://npm.pkg.github.com/` failed. Check that `GITHUB_TOKEN` is set and has `packages: write` permission.",
+      );
+    }
   });
 }
 

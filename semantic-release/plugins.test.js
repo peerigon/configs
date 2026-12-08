@@ -66,12 +66,23 @@ function createContext(env) {
   };
 }
 
+/**
+ * Semantic-release only passes errors marked `semanticRelease` to the `fail` step (e.g. the GitHub
+ * failure issue), so expected failures must carry that flag and a code.
+ *
+ * @param {string} code
+ * @returns {Record<string, unknown>}
+ */
+function releaseError(code) {
+  return { semanticRelease: true, code };
+}
+
 try {
   await writeFile(join(directory, "CHANGELOG.md"), "");
 
   await assert.rejects(
     verifyRelease.verifyConditions({}, createContext({})),
-    /CHANGELOG\.md is present/,
+    releaseError("ECHANGELOG"),
     "verify-release must abort when CHANGELOG.md is present",
   );
 
@@ -82,17 +93,18 @@ try {
       {},
       createContext({ ...process.env, SEMANTIC_RELEASE_ALLOW_CHANGELOG: "true" }),
     ),
-    /verify-publishable\.js" failed/,
+    releaseError("ENOTPUBLISHABLE"),
     "verify-release must run verify-publishable when the changelog check is bypassed",
   );
 
   await assert.rejects(
     githubPackages.verifyConditions({}, createContext({})),
-    /GITHUB_TOKEN is not set/,
+    releaseError("ENOGHPACKAGESTOKEN"),
     "github-packages must require GITHUB_TOKEN",
   );
 
   // A stub `npm` first on PATH records how github-packages invokes it, without touching a registry.
+  // It exits with 1 when NPM_STUB_FAIL is set.
   const { PATH: systemPath = "" } = process.env;
   const binDirectory = join(directory, "bin");
   const logFile = join(directory, "npm-calls.log");
@@ -108,40 +120,79 @@ try {
       '  if [ "$1" = "--userconfig" ]; then cat "$2" >> "$log"; fi',
       "  shift",
       "done",
+      'if [ -n "$NPM_STUB_FAIL" ]; then exit 1; fi',
       "",
     ].join("\n"),
     { mode: 0o755 },
   );
 
-  for (const channel of ["latest", "beta"]) {
+  /**
+   * Runs `step` against the stub and returns the recorded npm call.
+   *
+   * @param {(context: import("./plugins/run.js").PluginContext) => Promise<void>} step
+   * @param {{
+   *   overrides?: Partial<import("./plugins/run.js").PluginContext>;
+   *   env?: Record<string, string>;
+   * }} [options]
+   */
+  async function callNpm(step, { overrides = {}, env = {} } = {}) {
     await rm(logFile, { force: true });
-    await githubPackages.publish(
-      {},
-      {
-        ...createContext({
-          ...process.env,
-          PATH: `${binDirectory}${delimiter}${systemPath}`,
-          GITHUB_TOKEN: "test-token",
-        }),
-        nextRelease: { version: "1.0.0", channel },
-      },
-    );
+    await step({
+      ...createContext({
+        ...process.env,
+        PATH: `${binDirectory}${delimiter}${systemPath}`,
+        GITHUB_TOKEN: "test-token",
+        ...env,
+      }),
+      ...overrides,
+    });
 
+    return readNpmCall();
+  }
+
+  async function readNpmCall() {
     const [cwd = "", args = "", ...userconfig] = (await readFile(logFile, "utf8")).split("\n");
     const userconfigPath = /--userconfig (\S+)/.exec(args)?.[1] ?? "";
 
     assert.equal(await realpath(cwd), await realpath(directory), "npm must run in the release cwd");
-    assert.equal(
-      args,
-      `publish --userconfig ${userconfigPath} --tag ${channel} --no-git-tag-version`,
-      `github-packages must publish with the "${channel}" dist-tag`,
-    );
     assert.deepEqual(
       userconfig.filter(Boolean),
       ["registry=https://npm.pkg.github.com/", "//npm.pkg.github.com/:_authToken=test-token"],
       "github-packages must authenticate against GitHub Packages",
     );
     assert.ok(!existsSync(userconfigPath), "github-packages must remove the temporary userconfig");
+
+    return { args, userconfigPath };
+  }
+
+  {
+    const { args, userconfigPath } = await callNpm(async (context) =>
+      githubPackages.verifyConditions({}, context),
+    );
+    assert.equal(args, `whoami --userconfig ${userconfigPath}`);
+  }
+
+  await assert.rejects(
+    callNpm(async (context) => githubPackages.verifyConditions({}, context), {
+      env: { NPM_STUB_FAIL: "1" },
+    }),
+    releaseError("EGHPACKAGESAUTH"),
+    "github-packages must report a rejected token as a release error",
+  );
+  // The userconfig must be removed even when npm fails.
+  await readNpmCall();
+
+  for (const channel of ["latest", "beta", undefined]) {
+    const { args, userconfigPath } = await callNpm(
+      async (context) => githubPackages.publish({}, context),
+      { overrides: { nextRelease: { version: "1.0.0", channel } } },
+    );
+
+    assert.equal(
+      args,
+      `publish --userconfig ${userconfigPath}${channel ? ` --tag ${channel}` : ""} --no-git-tag-version`,
+      `github-packages must publish with the "${channel ?? "default"}" dist-tag`,
+    );
   }
 } finally {
   await rm(directory, { recursive: true, force: true });

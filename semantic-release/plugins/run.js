@@ -8,6 +8,27 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 
 /**
+ * Error that semantic-release recognizes as an expected release failure: it is logged as `<code>
+ * <message>` and passed to the `fail` step (e.g. `@semantic-release/github` opens an issue with
+ * `details`). Plain errors are logged with a stack trace and skip the `fail` step. Same shape as
+ * `@semantic-release/error`, which we don't depend on to keep the dependency tree small.
+ */
+export class SemanticReleaseError extends Error {
+  /**
+   * @param {string} message
+   * @param {string} code
+   * @param {string} [details]
+   */
+  constructor(message, code, details) {
+    super(message);
+    this.name = "SemanticReleaseError";
+    this.code = code;
+    this.details = details;
+    this.semanticRelease = true;
+  }
+}
+
+/**
  * The subset of the semantic-release plugin context that our plugins use.
  *
  * @typedef {{
