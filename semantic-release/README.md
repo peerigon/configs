@@ -85,6 +85,10 @@ For `semantic-release/cross-publish`, Github publishing defaults to:
 - `true` for scoped packages (`${process.cwd()}/package.json` name starts with `@`)
 - `false` for unscoped packages
 
+Publishing to Github needs a `GITHUB_TOKEN` with `packages: write` permission. Disable it in a JS config with `config({ github: false, jsr: true })` from `@peerigon/configs/semantic-release/cross-publish`.
+
+The changelog check, the publishability check and Github publishing run as plugins that ship with `@peerigon/configs`. You only need to install `semantic-release`; projects that don't release with semantic-release don't get it (or the `npm` CLI it depends on) installed through `@peerigon/configs`.
+
 ## Verifying the publishable package
 
 During `verifyConditions`, the preset checks that your package is correctly

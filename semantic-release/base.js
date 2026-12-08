@@ -12,7 +12,7 @@
 
 import { fileURLToPath } from "node:url";
 
-const verifyPublishableScript = fileURLToPath(new URL("verify-publishable.js", import.meta.url));
+const verifyReleasePlugin = fileURLToPath(new URL("plugins/verify-release.js", import.meta.url));
 
 /** @type {SemanticReleaseConfig} */
 export const config = {
@@ -24,18 +24,14 @@ export const config = {
     { name: "beta", prerelease: true },
   ],
   plugins: [
+    // Aborts the release if CHANGELOG.md is present or the package isn't publishable.
     // We used to commit CHANGELOG.md, but that adds significant complexity for
     // projects with branch protection rules.
     // To avoid stale release artifacts in git, we no longer update/commit it.
     // Consumers can bypass this by setting SEMANTIC_RELEASE_ALLOW_CHANGELOG=true.
-    [
-      "@semantic-release/exec",
-      {
-        verifyConditionsCmd:
-          "node -e \"const fs=require('node:fs'); if (process.env.SEMANTIC_RELEASE_ALLOW_CHANGELOG === 'true') process.exit(0); if (fs.existsSync('CHANGELOG.md')) { console.error('Release aborted: CHANGELOG.md is present. Remove it or set SEMANTIC_RELEASE_ALLOW_CHANGELOG=true to bypass this check.'); process.exit(1); }\"" +
-          ` && node "${verifyPublishableScript}"`,
-      },
-    ],
+    // Our own plugins are referenced by absolute path, so they resolve without
+    // being exported or installed separately.
+    verifyReleasePlugin,
     // The default angular preset ignores the `!` in `feat(scope)!:` and would silently skip
     // the release unless the body has a `BREAKING CHANGE:` footer. conventionalcommits honors both.
     ["@semantic-release/commit-analyzer", { preset: "conventionalcommits" }],
