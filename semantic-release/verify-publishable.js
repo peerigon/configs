@@ -6,9 +6,9 @@
  *   `@arethetypeswrong/cli` (validates that exports resolve to correct type declarations). Both
  *   tools are resolved from this package's own dependency tree and executed via `node`, so
  *   consumers never trigger an `npx` download and always run the pinned, installed versions. This
- *   is used by the semantic-release `verifyConditionsCmd` and is also exposed as the
- *   `peerigon-verify-publishable` bin so consumers can run the exact same check as part of their
- *   own test suite.
+ *   is used by the `verifyConditions` step of the semantic-release presets and is also exposed as
+ *   the `peerigon-verify-publishable` bin so consumers can run the exact same check as part of
+ *   their own test suite.
  */
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
