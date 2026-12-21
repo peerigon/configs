@@ -13,6 +13,12 @@
 import { fileURLToPath } from "node:url";
 
 const verifyReleasePlugin = fileURLToPath(new URL("plugins/verify-release.js", import.meta.url));
+// semantic-release resolves a `preset` by name from the plugin or the project's node_modules, so it
+// would load whatever version npm hoisted there (e.g. one that another package such as
+// @commitlint/config-conventional brings along). A path loads the version this package depends on.
+const conventionalCommitsPreset = fileURLToPath(
+  import.meta.resolve("conventional-changelog-conventionalcommits"),
+);
 
 /** @type {SemanticReleaseConfig} */
 export const config = {
@@ -34,8 +40,8 @@ export const config = {
     verifyReleasePlugin,
     // The default angular preset ignores the `!` in `feat(scope)!:` and would silently skip
     // the release unless the body has a `BREAKING CHANGE:` footer. conventionalcommits honors both.
-    ["@semantic-release/commit-analyzer", { preset: "conventionalcommits" }],
-    ["@semantic-release/release-notes-generator", { preset: "conventionalcommits" }],
+    ["@semantic-release/commit-analyzer", { config: conventionalCommitsPreset }],
+    ["@semantic-release/release-notes-generator", { config: conventionalCommitsPreset }],
     [
       "@semantic-release/npm",
       {

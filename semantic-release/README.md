@@ -124,7 +124,8 @@ repository. You can bypass this check by setting
 
 The preset uses the `conventionalcommits` preset for both the commit analyzer and the release notes
 generator instead of semantic-release's default `angular` preset. The only functional difference for
-releases is the `!` shorthand:
+releases is the `!` shorthand (the preset ships with `@peerigon/configs` and is loaded from there, so
+it doesn't depend on which version npm hoists into your project):
 
 | Commit message                                       | `angular` (default) | `conventionalcommits` |
 | ---------------------------------------------------- | ------------------- | --------------------- |
